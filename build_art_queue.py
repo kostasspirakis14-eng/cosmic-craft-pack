@@ -11,8 +11,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
-    ("claude-design-icons.md", "Εικονίδια του μενού",
-     "Οι καρτέλες και τα κουμπιά της Wardrobe, και τα εικονίδια για trails, τάφους, εφέ και χρώματα ονόματος.", "42 εικονίδια"),
 ]
 
 
@@ -22,6 +20,7 @@ def prompt_of(name):
     return blocks[0].strip()
 
 
+EMPTY = '\n  <p class="intro"><strong>Δεν περιμένει κανένα prompt.</strong> Όλα τα σχέδια είναι μέσα στο pack.</p>'
 cards = []
 for i, (name, title, what, count) in enumerate(QUEUE, 1):
     key = name.removeprefix("claude-design-").removesuffix(".md")
@@ -43,6 +42,6 @@ for i, (name, title, what, count) in enumerate(QUEUE, 1):
     </div>
   </article>""")
 
-page = (HERE / "art_queue_template.html").read_text(encoding="utf-8").replace("<!--CARDS-->", "".join(cards)).replace("<!--TOTAL-->", str(len(QUEUE)))
+page = (HERE / "art_queue_template.html").read_text(encoding="utf-8").replace("<!--CARDS-->", "".join(cards) or EMPTY).replace("<!--TOTAL-->", str(len(QUEUE)))
 (HERE / "art-queue.html").write_text(page, encoding="utf-8")
 print(f"art-queue.html: {len(QUEUE)} prompts, {len(page) // 1024} KB")
