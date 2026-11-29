@@ -116,6 +116,37 @@ def textures():
     part("egg_glow", [pulse(tex((190, 250, 255), "eg", 0.03), 0.85 + 0.15 * math.sin(i / 8 * 2 * math.pi)) for i in range(8)],
          {"frametime": 2, "interpolate": True})
 
+    # COMMON EGG (cream, speckled, green light) and GALACTIC EGG (gold with pink light): the same four textures as the Cosmic Egg
+    for kind, base, dots, light in (("common", (226, 214, 180), (150, 120, 80), (140, 230, 120)), ("galactic", (255, 196, 84), (255, 250, 220), (255, 120, 220))):
+        kshell = twinkle(base, kind + "egg", 10, 9, bright=dots)
+        part(f"{kind}_egg_shell", kshell, 3)
+        for name, cr in ((f"{kind}_egg_crack_1", crack1), (f"{kind}_egg_crack_2", crack2)):
+            frames = []
+            for i, f in enumerate(kshell):
+                f = f.copy()
+                put(f, cr, shade(light, 0.85 + 0.3 * math.sin(i / 10 * 2 * math.pi)))
+                frames.append(f)
+            part(name, frames, 3)
+        part(f"{kind}_egg_glow", [pulse(tex(shade(light, 1.25), kind + "eg", 0.03), 0.85 + 0.15 * math.sin(i / 8 * 2 * math.pi)) for i in range(8)],
+             {"frametime": 2, "interpolate": True})
+
+    # PET AURA (flat, transparent): a ring of light on the ground under an evolved pet; the second one has a star ring too
+    for stage, colour in ((1, CYAN), (2, GOLD)):
+        frames = []
+        for i in range(12):
+            f = blank()
+            k = 0.75 + 0.25 * math.sin(i / 12 * 2 * math.pi)
+            for x in range(16):
+                for y in range(16):
+                    d = math.hypot(x - 7.5, y - 7.5)
+                    if 5.6 <= d <= 7.4 or stage == 2 and 3.0 <= d <= 3.9:
+                        put(f, [(x, y)], shade(colour, k))
+            spark = (i * (4 if stage == 1 else 6)) % 24            # a bright point running round the ring
+            a = spark / 24 * 2 * math.pi
+            put(f, [(round(7.5 + 6.5 * math.cos(a)), round(7.5 + 6.5 * math.sin(a)))], WHITE)
+            frames.append(f)
+        part(f"pet_aura_{stage}", frames, 2)
+
     # GIFT: purple paper with gold stars, a gold ribbon with a glint
     paper = tex(PURPLE, "gp", 0.04)
     for x, y in ((2, 3), (11, 2), (6, 8), (13, 11), (3, 13), (9, 14)):
@@ -223,14 +254,20 @@ def paw_print():
     return model([box((5, 0, 5), (11, 0.2, 11), "paw", ("up",))], {"paw": "paw_print"})
 
 
-def egg(stage):
+def pet_aura(stage):
+    """A flat ring through the model's middle (so a display stands right on it), seen from above and below."""
+    return model([box((0, 7.95, 0), (16, 8.05, 16), "aura", ("up", "down"), light=15)], {"aura": f"pet_aura_{stage}"})
+
+
+def egg(stage, kind=""):
+    """kind: "" the Cosmic Egg, "common_" or "galactic_" the other two (same shape, their own textures)."""
     shell = ["shell", "crack1", "crack2"][stage]
     lift = 0.6 if stage == 2 else 0  # the very cracked egg: its top has come loose and light shines out of the seam
     el = [box((5, 3, 5), (11, 4, 11), shell), box((4, 4, 4), (12, 9.5, 12), shell),
           box((4.6, 9.5 + lift, 4.6), (11.4, 11.8 + lift, 11.4), shell), box((5.8, 11.8 + lift, 5.8), (10.2, 13 + lift, 10.2), shell)]
     if stage == 2:
         el.append(box((4.8, 9.4, 4.8), (11.2, 10.2, 11.2), "glow", light=15))
-    tex_map = {"shell": "egg_shell", "crack1": "egg_crack_1", "crack2": "egg_crack_2", "glow": "egg_glow"}
+    tex_map = {"shell": kind + "egg_shell", "crack1": kind + "egg_crack_1", "crack2": kind + "egg_crack_2", "glow": kind + "egg_glow"}
     return model(el, {k: v for k, v in tex_map.items() if any(f["texture"] == "#" + k for e in el for f in e["faces"].values())})
 
 
@@ -273,4 +310,7 @@ def medal():
 MODELS = {"jetpack": jetpack, "axolotl_backpack": axolotl_backpack, "axolotl_balloon": axolotl_balloon,
           "tiger_balloon": tiger_balloon, "cute_ghost": cute_ghost, "falling_star": falling_star, "paw_print": paw_print,
           "cosmic_egg_0": lambda: egg(0), "cosmic_egg_1": lambda: egg(1), "cosmic_egg_2": lambda: egg(2),
+          "common_egg_0": lambda: egg(0, "common_"), "common_egg_1": lambda: egg(1, "common_"), "common_egg_2": lambda: egg(2, "common_"),
+          "galactic_egg_0": lambda: egg(0, "galactic_"), "galactic_egg_1": lambda: egg(1, "galactic_"), "galactic_egg_2": lambda: egg(2, "galactic_"),
+          "pet_aura_1": lambda: pet_aura(1), "pet_aura_2": lambda: pet_aura(2),
           "gift_box": gift_box, "gift_lid": gift_lid, "cat_grave": cat_grave, "bow": bow, "medal": medal}
