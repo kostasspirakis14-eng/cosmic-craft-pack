@@ -263,7 +263,7 @@ def write_cosmic(tex, name, src):
                     c = spx[x % sw, y % sh][:3]
                 else:
                     t = 0.5 if hi - lo < 0.02 else min(1.0, max(0.0, (lum - lo) / (hi - lo)))
-                    c = tuple(min(255, round(v * (0.62 + 0.58 * t))) for v in npx[x % nw, y % nh][:3])
+                    c = tuple(min(255, round(v * (0.8 + 0.3 * t))) for v in npx[x % nw, y % nh][:3])
                     if lum > 0.92:
                         c = tuple(round(v + (255 - v) * 0.7) for v in c)
                 strip.putpixel((x, k * h + y), c + (a,))

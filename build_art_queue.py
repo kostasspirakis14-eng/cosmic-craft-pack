@@ -11,9 +11,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
-    ("claude-design-cosmic-mutation.md", "Cosmic mutation: ο ζωντανός γαλαξίας",
-     "Δύο κινούμενα textures που βάφουν ΟΛΑ τα ζώα στην Cosmic εκδοχή τους: το νεφέλωμα που κυλάει και τα αστέρια που "
-     "αναβοσβήνουν από πάνω.", "2 εικόνες"),
 ]
 
 
