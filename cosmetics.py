@@ -319,6 +319,11 @@ def shiny(m):
     return {**m, "textures": {k: v + "_gold" for k, v in m["textures"].items()}}
 
 
+def cosmic(m):
+    """The Cosmic mutation: the same shape with the <texture>_cosmic copies (cos_art.write_cosmic)."""
+    return {**m, "textures": {k: v + "_cosmic" for k, v in m["textures"].items()}}
+
+
 def save_parts(tex, src, parts):
     """The textures in parts (name -> (frames, frametime)) into tex/: Claude Design art from src/cosmetics when present,
     otherwise the placeholder frames as a strip."""
@@ -363,8 +368,10 @@ def write(out, src):
         models[name + "_locked"] = locked(models[name], cutouts)
     for name in SHINY:
         models[name + "_shiny"] = shiny(models[name])
-        for t in models[name]["textures"].values():  # gold copies of the final art (Claude Design or placeholder)
+        models[name + "_cosmic"] = cosmic(models[name])
+        for t in models[name]["textures"].values():  # gold and cosmic copies of the final art (Claude Design or placeholder)
             t = t.split("/")[-1]
+            cos_art.write_cosmic(tex, t, src)
             cos_art.to_gold(Image.open(tex / f"{t}.png")).save(tex / f"{t}_gold.png")
             meta = tex / f"{t}.png.mcmeta"
             if meta.exists():

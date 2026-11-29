@@ -162,6 +162,119 @@ def twinkle(base, seed, n=8, dots=6, bright=(255, 255, 240), var=0.07, alpha=255
     return out
 
 
+# ---------------- the Cosmic mutation ----------------
+
+COSMIC_FRAMES, COSMIC_TICKS = 48, 2   # every cosmic texture is one loop of 96 ticks
+NEBULA_RAMP = [(0.0, (38, 20, 92)), (0.35, (120, 60, 220)), (0.6, (214, 90, 235)), (0.8, (70, 190, 245)), (1.0, (190, 250, 255))]
+_COSMIC_ART = {}
+
+
+def timeline(strip, meta_path):
+    """A texture strip's frames, and its animation as (frame, ticks) steps."""
+    import json
+    anim = json.loads(meta_path.read_text(encoding="utf-8")).get("animation", {}) if meta_path.exists() else {}
+    w, h = strip.width, anim.get("height", strip.width)
+    frames = [strip.crop((0, i * h, w, (i + 1) * h)) for i in range(max(1, strip.height // h))]
+    ft = anim.get("frametime", 1)
+    steps = [(f["index"], f.get("time", ft)) if isinstance(f, dict) else (f, ft) for f in anim.get("frames", range(len(frames)))]
+    return frames, steps
+
+
+def frame_at(steps, t):
+    t %= sum(d for _, d in steps)
+    for index, d in steps:
+        if t < d:
+            return index
+        t -= d
+
+
+def _nebula_placeholder():
+    """A slow swirl of violet, magenta and cyan (until Claude Design's cosmic_nebula.png is in src/cosmetics)."""
+    out = []
+    for k in range(COSMIC_FRAMES):
+        f = Image.new("RGBA", (16, 16))
+        px, ph = f.load(), 2 * math.pi * k / COSMIC_FRAMES
+        for y in range(16):
+            for x in range(16):
+                v = (math.sin(x * 0.55 + y * 0.35 + ph) + math.sin(x * 0.3 - y * 0.6 - ph + 1.7) + math.sin((x + y) * 0.25 + 2 * ph)) / 6 + 0.5
+                for (t0, c0), (t1, c1) in zip(NEBULA_RAMP, NEBULA_RAMP[1:]):
+                    if v <= t1:
+                        px[x, y] = tuple(round(c0[i] + (c1[i] - c0[i]) * (v - t0) / (t1 - t0)) for i in range(3)) + (255,)
+                        break
+        out.append(f)
+    return out, [(i, COSMIC_TICKS) for i in range(COSMIC_FRAMES)]
+
+
+def _stars_placeholder():
+    """A few stars twinkling one after another on a see-through square."""
+    r = random.Random("cosmic stars")
+    spots = [(r.randrange(1, 15), r.randrange(1, 15), r.random()) for _ in range(5)]
+    out = []
+    for k in range(COSMIC_FRAMES):
+        f = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        for x, y, ph in spots:
+            lit = math.cos(2 * math.pi * (k / COSMIC_FRAMES - ph))
+            if lit > 0.55:
+                f.putpixel((x, y), (255, 255, 255, 255))
+            if lit > 0.9:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    f.putpixel((x + dx, y + dy), (190, 240, 255, 255))
+        out.append(f)
+    return out, [(i, COSMIC_TICKS) for i in range(COSMIC_FRAMES)]
+
+
+def cosmic_art(src):
+    """The nebula and the stars every cosmic texture is painted with: Claude Design's (src/cosmetics/cosmic_nebula.png,
+    cosmic_stars.png, each with its .mcmeta) or the placeholders."""
+    if src not in _COSMIC_ART:
+        got = []
+        for name, placeholder in (("cosmic_nebula", _nebula_placeholder), ("cosmic_stars", _stars_placeholder)):
+            art = src / "cosmetics" / f"{name}.png"
+            got.append(timeline(Image.open(art).convert("RGBA"), art.with_suffix(".png.mcmeta")) if art.exists() else placeholder())
+        _COSMIC_ART[src] = got
+    return _COSMIC_ART[src]
+
+
+def write_cosmic(tex, name, src):
+    """tex/<name>.png (with its animation) -> tex/<name>_cosmic.png: the nebula, lit and shaded the way the texture is
+    (stripes, bellies and faces stay readable), very dark pixels kept dark (eyes, noses), very bright ones white (the
+    shine in an eye), the stars on top. Holes stay holes."""
+    import json
+    frames, steps = timeline(Image.open(tex / f"{name}.png").convert("RGBA"), tex / f"{name}.png.mcmeta")
+    (nebula, nsteps), (stars, ssteps) = cosmic_art(src)
+    w, h = frames[0].size
+    lums = sorted((0.3 * r + 0.59 * g + 0.11 * b) / 255 for f in frames for r, g, b, a in f.getdata() if a >= 128) or [0.5]
+    lo, hi = lums[len(lums) // 20], lums[-1 - len(lums) // 20]
+    strip = Image.new("RGBA", (w, h * COSMIC_FRAMES), (0, 0, 0, 0))
+    for k in range(COSMIC_FRAMES):
+        base = frames[frame_at(steps, k * COSMIC_TICKS)].load()
+        neb = nebula[frame_at(nsteps, int(k / COSMIC_FRAMES * sum(d for _, d in nsteps)))]
+        star = stars[frame_at(ssteps, int(k / COSMIC_FRAMES * sum(d for _, d in ssteps)))]
+        npx, spx, (nw, nh), (sw, sh) = neb.load(), star.load(), neb.size, star.size
+        for y in range(h):
+            for x in range(w):
+                r, g, b, a = base[x, y]
+                if a < 128:
+                    continue
+                lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255
+                if lum < 0.1:
+                    c = (10, 6, 24)
+                elif spx[x % sw, y % sh][3] >= 128:
+                    c = spx[x % sw, y % sh][:3]
+                else:
+                    t = 0.5 if hi - lo < 0.02 else min(1.0, max(0.0, (lum - lo) / (hi - lo)))
+                    c = tuple(min(255, round(v * (0.62 + 0.58 * t))) for v in npx[x % nw, y % nh][:3])
+                    if lum > 0.92:
+                        c = tuple(round(v + (255 - v) * 0.7) for v in c)
+                strip.putpixel((x, k * h + y), c + (a,))
+    # 64 colours with a palette: a quarter of the file, and the pack has a hundred of these
+    strip.quantize(64, method=Image.Quantize.FASTOCTREE).save(tex / f"{name}_cosmic.png", optimize=True)
+    anim = {"frametime": COSMIC_TICKS}
+    if h != w:
+        anim.update(width=w, height=h)
+    (tex / f"{name}_cosmic.png.mcmeta").write_text(json.dumps({"animation": anim}), encoding="utf-8")
+
+
 def silhouette(img):
     """A dark purple-black version keeping the shape (for icons the player has not unlocked)."""
     out = img.convert("RGBA").copy()

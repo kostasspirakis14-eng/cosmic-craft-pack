@@ -27,7 +27,8 @@ from PIL import Image
 
 from cos_art import (BLINK, GOLD, INK, WHITE, bounds, centre, cheeks, disc, face, moved, pulse, put, rect, shift,
                      silhouette, speckle, star_shape, tex, tiger_stripes, to_gold, twinkle, tx)
-from cosmetics import FACES, PARTS, blank, box, glint, gui_pose, locked, model, part, save_parts, shade, shiny
+from cos_art import write_cosmic
+from cosmetics import FACES, PARTS, blank, box, cosmic, glint, gui_pose, locked, model, part, save_parts, shade, shiny
 
 ROLE = re.compile(r"body|head|tail|leg_[fb]?[lr]|(arm|ear|wing|fin|gill)_[lr]|tent_[1-6]")
 SIDED = re.compile(r"(leg_[fb]?|arm_|ear_|wing_|fin_|gill_)([lr])")
@@ -562,6 +563,7 @@ def write(out, src, meta_path):
     for n in MINE:  # gold copies for the shiny pets; dark copies of the see-through ones for the locked models
         img = Image.open(tex_dir / f"{n}.png").convert("RGBA")
         made = {"gold": to_gold(img)}
+        write_cosmic(tex_dir, n, src)
         if img.getextrema()[3][0] == 0:
             cutouts.add(n)
             made["locked"] = silhouette(img)
@@ -603,6 +605,7 @@ def write(out, src, meta_path):
                 m = built(name, v)
                 emit(f"{name}/{ident}", m)
                 emit(f"{name}_shiny/{ident}", shiny(m))
+                emit(f"{name}_cosmic/{ident}", cosmic(m))
         whole = copy.deepcopy([e for p in parts for e in p["els"]])
         lo, hi = bounds(whole)
         (neck_c,) = centre(whole, neck)
@@ -610,6 +613,7 @@ def write(out, src, meta_path):
         m["display"]["gui"] = gui_pose(whole, (25, 145, 0))
         emit(name, m)
         emit(name + "_shiny", shiny(m))
+        emit(name + "_cosmic", cosmic(m))
         emit(name + "_locked", locked(m, cutouts))
         clo, chi = bounds(whole)
         meta[name] = {"walk": opt["walk"], "scale": round(opt["size"] * 16 / max(h - l for l, h in zip(lo, hi)), 3),
@@ -618,7 +622,7 @@ def write(out, src, meta_path):
                       "parts": [{k: p[k] for k in ("name", "role", "parent", "pivot")} for p in parts],
                       "sleep_head": f"{name}/head_sleep" in written}
         for p in parts:  # every part of every pet, plain and shiny
-            for ident in (f"{name}/{p['name']}", f"{name}_shiny/{p['name']}"):
+            for ident in (f"{name}/{p['name']}", f"{name}_shiny/{p['name']}", f"{name}_cosmic/{p['name']}"):
                 for kind in ("models", "items"):
                     assert (out / f"assets/cosmic/{kind}/cosmetic/{ident}.json").exists(), ident
     old = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
