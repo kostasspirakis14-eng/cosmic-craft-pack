@@ -319,15 +319,10 @@ def shiny(m):
     return {**m, "textures": {k: v + "_gold" for k, v in m["textures"].items()}}
 
 
-def write(out, src):
-    """Textures, models and item definitions into the pack being built at out/."""
-    import cos_art, cos_hats, cos_icons, cos_things  # they import this module's helpers
-    make_placeholders()
-    for mod in (cos_hats, cos_things):
-        mod.textures()
-    tex = out / "assets/cosmic/textures/item/cosmetic"  # inside item/: only atlas-listed folders load, cosmetic/ alone showed nothing
-    tex.mkdir(parents=True, exist_ok=True)
-    for name, (frames, frametime) in PARTS.items():
+def save_parts(tex, src, parts):
+    """The textures in parts (name -> (frames, frametime)) into tex/: Claude Design art from src/cosmetics when present,
+    otherwise the placeholder frames as a strip."""
+    for name, (frames, frametime) in parts.items():
         art = src / "cosmetics" / f"{name}.png"
         if art.exists():  # Claude Design art wins; its own .mcmeta (if any) comes along
             Image.open(art).convert("RGBA").save(tex / f"{name}.png")
@@ -345,6 +340,17 @@ def write(out, src):
             if h != w:
                 anim.update(width=w, height=h)
             (tex / f"{name}.png.mcmeta").write_text(json.dumps({"animation": anim}), encoding="utf-8")
+
+
+def write(out, src):
+    """Textures, models and item definitions into the pack being built at out/."""
+    import cos_art, cos_hats, cos_icons, cos_things  # they import this module's helpers
+    make_placeholders()
+    for mod in (cos_hats, cos_things):
+        mod.textures()
+    tex = out / "assets/cosmic/textures/item/cosmetic"  # inside item/: only atlas-listed folders load, cosmetic/ alone showed nothing
+    tex.mkdir(parents=True, exist_ok=True)
+    save_parts(tex, src, PARTS)
     makers = {**MODELS, **cos_hats.MODELS, **cos_things.MODELS}
     models = {name: make() for name, make in makers.items()}
     used = {v.split("/")[-1] for m in models.values() for k, v in m["textures"].items() if k != "particle"}

@@ -20,6 +20,7 @@ Menu skin (src/menu/, Claude Design): buttons, book page, page arrows, list back
 
 Item models (data component item_model, set by the CosmicCraft plugin):
   cosmic:cosmetic/<id>  the Cosmic Wardrobe's hats and pets (cosmetics.py)
+  cosmic:cosmetic/<pet>/<part>  the pets as rigs: one model per moving part, joints in pet_meta.json (pets.py)
   cosmic:coin      the Cosmic Coin you can hold: a 3D coin 2 px thick built from 7 slices that make a circle,
                    gold reeded edge, a glint sweeping across the face every few seconds. Textures come from
                    src/coin_face_16.png, coin_back_16.png, coin_edge_16.png (Claude Design, claude-design-coin.md);
@@ -46,7 +47,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # python -I leaves the script's folder out
 import cosmetics  # noqa: E402
 import gui  # noqa: E402
-import voxels  # noqa: E402
+import pets  # noqa: E402
 SRC = HERE / "src"
 OUT = HERE / "build"
 RANKS = ["owner", "admin", "mod", "creator", "vip", "member"]
@@ -292,7 +293,7 @@ for lang in ("en_us", "en_gb", "el_gr"):
 # Font files from every pack are merged, so this only adds our characters to Minecraft's default font.
 n_cosmetics = cosmetics.write(OUT, SRC)  # the Cosmic Wardrobe's hats and pets (cosmetics.py)
 gui.write(OUT, SRC)  # the Wardrobe's painted screen (gui.py)
-n_pets = voxels.write(OUT, HERE / "pet_meta.json")  # the voxel pets and their poses (voxels.py)
+pets.write(OUT, SRC, HERE / "pet_meta.json")  # the pets as rigs of box parts: one model per moving part (pets.py)
 
 # The menu skin from Claude Design (claude-design-menu-book.md): Minecraft's own buttons, book page, list backgrounds,
 # separators and popup, in deep-space glass, while a player is on the server. Same paths as vanilla's, so they replace them.

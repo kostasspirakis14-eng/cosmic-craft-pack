@@ -1,212 +1,1318 @@
 {
  "axolotl": {
   "walk": true,
-  "scale": 0.543,
-  "feet": 3.0,
-  "top": 13.0,
+  "scale": 0.832,
+  "feet": 4.34,
+  "top": 11.66,
   "neck": [
    8.0,
-   5.5,
-   1.5
+   6.09,
+   4.25
   ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   1.75,
+   -3.75
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 7.32,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     1.5,
+     3.0
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     2.0,
+     -2.5
+    ]
+   },
+   {
+    "name": "gill_l",
+    "role": "gill_l",
+    "parent": "head",
+    "pivot": [
+     -3.5,
+     4.5,
+     -4.0
+    ]
+   },
+   {
+    "name": "gill_r",
+    "role": "gill_r",
+    "parent": "head",
+    "pivot": [
+     3.5,
+     4.5,
+     -4.0
+    ]
+   },
+   {
+    "name": "leg_fl",
+    "role": "leg_fl",
+    "parent": "body",
+    "pivot": [
+     -2.5,
+     2.0,
+     -1.75
+    ]
+   },
+   {
+    "name": "leg_fr",
+    "role": "leg_fr",
+    "parent": "body",
+    "pivot": [
+     2.5,
+     2.0,
+     -1.75
+    ]
+   },
+   {
+    "name": "leg_bl",
+    "role": "leg_bl",
+    "parent": "body",
+    "pivot": [
+     -2.5,
+     2.0,
+     1.75
+    ]
+   },
+   {
+    "name": "leg_br",
+    "role": "leg_br",
+    "parent": "body",
+    "pivot": [
+     2.5,
+     2.0,
+     1.75
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     3.5,
+     3.0
+    ]
+   }
+  ],
+  "sleep_head": true
  },
  "tiger_cub": {
   "walk": true,
-  "scale": 0.606,
-  "feet": -0.5,
-  "top": 16.5,
+  "scale": 0.75,
+  "feet": 1.5,
+  "top": 14.5,
   "neck": [
-   7.5,
-   6.0,
-   3.5
+   8.0,
+   5.75,
+   5.07
   ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sit",
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   4.25,
+   -3.0
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 13.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     2.5,
+     4.25
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     4.5,
+     -1.75
+    ]
+   },
+   {
+    "name": "ear_l",
+    "role": "ear_l",
+    "parent": "head",
+    "pivot": [
+     -3,
+     11.0,
+     -4.25
+    ]
+   },
+   {
+    "name": "ear_r",
+    "role": "ear_r",
+    "parent": "head",
+    "pivot": [
+     3,
+     11.0,
+     -4.25
+    ]
+   },
+   {
+    "name": "leg_fl",
+    "role": "leg_fl",
+    "parent": "body",
+    "pivot": [
+     -1.75,
+     3.0,
+     -1.0
+    ]
+   },
+   {
+    "name": "leg_fr",
+    "role": "leg_fr",
+    "parent": "body",
+    "pivot": [
+     1.75,
+     3.0,
+     -1.0
+    ]
+   },
+   {
+    "name": "leg_bl",
+    "role": "leg_bl",
+    "parent": "body",
+    "pivot": [
+     -1.75,
+     3.0,
+     3.0
+    ]
+   },
+   {
+    "name": "leg_br",
+    "role": "leg_br",
+    "parent": "body",
+    "pivot": [
+     1.75,
+     3.0,
+     3.0
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     5.5,
+     4.25
+    ]
+   }
+  ],
+  "sleep_head": true
  },
  "fox_kit": {
   "walk": true,
-  "scale": 0.487,
-  "feet": -0.5,
-  "top": 16.5,
+  "scale": 0.717,
+  "feet": 1.5,
+  "top": 14.5,
   "neck": [
-   7.5,
-   6.0,
-   3.5
+   8.0,
+   5.25,
+   5.22
   ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sit",
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   3.75,
+   -2.75
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 13.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     2.5,
+     4.0
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     4.0,
+     -1.5
+    ]
+   },
+   {
+    "name": "ear_l",
+    "role": "ear_l",
+    "parent": "head",
+    "pivot": [
+     -2.5,
+     10.0,
+     -4.0
+    ]
+   },
+   {
+    "name": "ear_r",
+    "role": "ear_r",
+    "parent": "head",
+    "pivot": [
+     2.5,
+     10.0,
+     -4.0
+    ]
+   },
+   {
+    "name": "leg_fl",
+    "role": "leg_fl",
+    "parent": "body",
+    "pivot": [
+     -1.5,
+     3.0,
+     -0.75
+    ]
+   },
+   {
+    "name": "leg_fr",
+    "role": "leg_fr",
+    "parent": "body",
+    "pivot": [
+     1.5,
+     3.0,
+     -0.75
+    ]
+   },
+   {
+    "name": "leg_bl",
+    "role": "leg_bl",
+    "parent": "body",
+    "pivot": [
+     -1.5,
+     3.0,
+     2.75
+    ]
+   },
+   {
+    "name": "leg_br",
+    "role": "leg_br",
+    "parent": "body",
+    "pivot": [
+     1.5,
+     3.0,
+     2.75
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     5.0,
+     4.0
+    ]
+   }
+  ],
+  "sleep_head": true
  },
  "red_panda": {
   "walk": true,
-  "scale": 0.533,
-  "feet": 0.0,
-  "top": 16.0,
+  "scale": 0.692,
+  "feet": 1.5,
+  "top": 14.5,
   "neck": [
-   7.5,
-   6.5,
-   3.5
+   8.0,
+   5.75,
+   4.43
   ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sit",
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   4.25,
+   -3.5
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 13.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     2.5,
+     3.75
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     4.5,
+     -2.25
+    ]
+   },
+   {
+    "name": "ear_l",
+    "role": "ear_l",
+    "parent": "head",
+    "pivot": [
+     -3.375,
+     11.0,
+     -4.75
+    ]
+   },
+   {
+    "name": "ear_r",
+    "role": "ear_r",
+    "parent": "head",
+    "pivot": [
+     3.375,
+     11.0,
+     -4.75
+    ]
+   },
+   {
+    "name": "leg_fl",
+    "role": "leg_fl",
+    "parent": "body",
+    "pivot": [
+     -1.75,
+     3.0,
+     -1.5
+    ]
+   },
+   {
+    "name": "leg_fr",
+    "role": "leg_fr",
+    "parent": "body",
+    "pivot": [
+     1.75,
+     3.0,
+     -1.5
+    ]
+   },
+   {
+    "name": "leg_bl",
+    "role": "leg_bl",
+    "parent": "body",
+    "pivot": [
+     -1.75,
+     3.0,
+     2.5
+    ]
+   },
+   {
+    "name": "leg_br",
+    "role": "leg_br",
+    "parent": "body",
+    "pivot": [
+     1.75,
+     3.0,
+     2.5
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     5.25,
+     3.75
+    ]
+   }
+  ],
+  "sleep_head": true
  },
  "capybara": {
   "walk": true,
-  "scale": 0.576,
-  "feet": -0.5,
-  "top": 16.5,
+  "scale": 0.877,
+  "feet": 1.88,
+  "top": 14.13,
   "neck": [
-   7.5,
-   6.0,
-   6.0
+   8.0,
+   5.13,
+   6.5
   ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sit",
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   3.25,
+   -1.5
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 12.25,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     2.0,
+     6.75
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     3.5,
+     -0.25
+    ]
+   },
+   {
+    "name": "ear_l",
+    "role": "ear_l",
+    "parent": "head",
+    "pivot": [
+     -2.25,
+     9.5,
+     -1.75
+    ]
+   },
+   {
+    "name": "ear_r",
+    "role": "ear_r",
+    "parent": "head",
+    "pivot": [
+     2.25,
+     9.5,
+     -1.75
+    ]
+   },
+   {
+    "name": "orange",
+    "role": "extra",
+    "parent": "head",
+    "pivot": [
+     0,
+     9.5,
+     -3.75
+    ]
+   },
+   {
+    "name": "leg_fl",
+    "role": "leg_fl",
+    "parent": "body",
+    "pivot": [
+     -2.25,
+     2.5,
+     0.75
+    ]
+   },
+   {
+    "name": "leg_fr",
+    "role": "leg_fr",
+    "parent": "body",
+    "pivot": [
+     2.25,
+     2.5,
+     0.75
+    ]
+   },
+   {
+    "name": "leg_bl",
+    "role": "leg_bl",
+    "parent": "body",
+    "pivot": [
+     -2.25,
+     2.5,
+     5.25
+    ]
+   },
+   {
+    "name": "leg_br",
+    "role": "leg_br",
+    "parent": "body",
+    "pivot": [
+     2.25,
+     2.5,
+     5.25
+    ]
+   }
+  ],
+  "sleep_head": true
  },
  "penguin": {
   "walk": true,
-  "scale": 0.763,
-  "feet": 1.5,
-  "top": 14.5,
-  "neck": [
-   8.0,
-   7.0,
-   5.0
-  ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sit",
-   "sleep"
-  ]
- },
- "frog": {
-  "walk": true,
-  "scale": 0.763,
-  "feet": 2.0,
-  "top": 14.0,
-  "neck": [
-   8.0,
-   9.5,
-   4.5
-  ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sleep"
-  ]
- },
- "baby_trex": {
-  "walk": true,
-  "scale": 0.549,
-  "feet": -0.5,
-  "top": 16.5,
-  "neck": [
-   7.5,
-   9.0,
-   2.5
-  ],
-  "poses": [
-   "walk1",
-   "walk2",
-   "sit",
-   "sleep"
-  ]
- },
- "astro_kitten": {
-  "walk": false,
-  "scale": 0.62,
-  "feet": 0.0,
-  "top": 16.0,
-  "neck": [
-   8.0,
-   5.5,
-   4.0
-  ],
-  "poses": [
-   "sleep"
-  ]
- },
- "space_whale": {
-  "walk": false,
-  "scale": 0.8,
-  "feet": 1.5,
-  "top": 14.5,
-  "neck": [
-   8.0,
-   4.0,
-   -1.5
-  ],
-  "poses": [
-   "flap1",
-   "flap2",
-   "sleep"
-  ]
- },
- "star_jelly": {
-  "walk": false,
   "scale": 0.88,
   "feet": 2.0,
   "top": 14.0,
   "neck": [
-   7.5,
-   9.5,
-   4.0
+   8.0,
+   7.75,
+   5.64
   ],
-  "poses": [
-   "flap1",
-   "flap2",
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   5.75,
+   -2.25
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 12.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     3.75,
+     0.5
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.0,
+     0.5
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -3,
+     6.0,
+     0.5
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     3,
+     6.0,
+     0.5
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.625,
+     1.25,
+     -1.0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.625,
+     1.25,
+     -1.0
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     2.0,
+     3.0
+    ]
+   }
+  ],
+  "sleep_head": true
+ },
+ "frog": {
+  "walk": true,
+  "scale": 0.88,
+  "feet": 2.0,
+  "top": 14.0,
+  "neck": [
+   8.0,
+   3.75,
+   6.63
+  ],
+  "neck_pet": [
+   0,
+   1.75,
+   -1.25
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 12.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     1.0,
+     5.0
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     2.0,
+     0.0
+    ]
+   },
+   {
+    "name": "cap",
+    "role": "extra",
+    "parent": "head",
+    "pivot": [
+     0,
+     7.0,
+     -1.5
+    ]
+   },
+   {
+    "name": "leg_fl",
+    "role": "leg_fl",
+    "parent": "body",
+    "pivot": [
+     -2.75,
+     2.5,
+     -1.25
+    ]
+   },
+   {
+    "name": "leg_fr",
+    "role": "leg_fr",
+    "parent": "body",
+    "pivot": [
+     2.75,
+     2.5,
+     -1.25
+    ]
+   },
+   {
+    "name": "leg_bl",
+    "role": "leg_bl",
+    "parent": "body",
+    "pivot": [
+     -4,
+     3.0,
+     3.75
+    ]
+   },
+   {
+    "name": "leg_br",
+    "role": "leg_br",
+    "parent": "body",
+    "pivot": [
+     4,
+     3.0,
+     3.75
+    ]
+   }
+  ],
+  "sleep_head": true
+ },
+ "baby_trex": {
+  "walk": true,
+  "scale": 0.774,
+  "feet": 2.0,
+  "top": 14.0,
+  "neck": [
+   8.0,
+   8.25,
+   6.0
+  ],
+  "neck_pet": [
+   0,
+   6.25,
+   -2.0
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 12.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     5.5,
+     0.75
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.5,
+     -0.25
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -3,
+     5.75,
+     -1.25
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     3,
+     5.75,
+     -1.25
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.75,
+     3.5,
+     0.75
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.75,
+     3.5,
+     0.75
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     4.5,
+     3.25
+    ]
+   }
+  ],
+  "sleep_head": true
+ },
+ "astro_kitten": {
+  "walk": false,
+  "scale": 0.853,
+  "feet": 1.25,
+  "top": 14.75,
+  "neck": [
+   8.0,
+   6.25,
+   5.25
+  ],
+  "neck_pet": [
+   0,
+   5.0,
+   -2.75
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 13.5,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     3.75,
+     -0.5
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.0,
+     -0.5
+    ]
+   },
+   {
+    "name": "ear_l",
+    "role": "ear_l",
+    "parent": "head",
+    "pivot": [
+     -2.375,
+     11.5,
+     -1.5
+    ]
+   },
+   {
+    "name": "ear_r",
+    "role": "ear_r",
+    "parent": "head",
+    "pivot": [
+     2.375,
+     11.5,
+     -1.5
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -3.25,
+     5.5,
+     -0.5
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     3.25,
+     5.5,
+     -0.5
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.375,
+     2.5,
+     -0.5
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.375,
+     2.5,
+     -0.5
+    ]
+   },
+   {
+    "name": "pack",
+    "role": "extra",
+    "parent": "body",
+    "pivot": [
+     0,
+     4.25,
+     1.5
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     2.25,
+     1.5
+    ]
+   },
+   {
+    "name": "bubble",
+    "role": "extra",
+    "parent": "head",
+    "pivot": [
+     0,
+     6.0,
+     -0.5
+    ]
+   }
+  ],
+  "sleep_head": true
+ },
+ "space_whale": {
+  "walk": false,
+  "scale": 1.103,
+  "feet": 2.5,
+  "top": 13.51,
+  "neck": [
+   8.0,
+   3.26,
+   0.5
+  ],
+  "neck_pet": [
+   0,
+   0.75,
+   -7.5
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 11.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     3.0,
+     -2.25
+    ]
+   },
+   {
+    "name": "fin_l",
+    "role": "fin_l",
+    "parent": "body",
+    "pivot": [
+     -4,
+     1.5,
+     -3.25
+    ]
+   },
+   {
+    "name": "fin_r",
+    "role": "fin_r",
+    "parent": "body",
+    "pivot": [
+     4,
+     1.5,
+     -3.25
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     3.0,
+     2.75
+    ]
+   },
+   {
+    "name": "spout",
+    "role": "extra",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.5,
+     -4.25
+    ]
+   }
+  ],
+  "sleep_head": false
+ },
+ "star_jelly": {
+  "walk": false,
+  "scale": 0.996,
+  "feet": 2.38,
+  "top": 13.63,
+  "neck": [
+   8.0,
+   6.63,
+   3.25
+  ],
+  "neck_pet": [
+   0,
+   4.25,
+   -4.75
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 11.25,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     7.0,
+     0.0
+    ]
+   },
+   {
+    "name": "tent_1",
+    "role": "tent_1",
+    "parent": "body",
+    "pivot": [
+     -2,
+     4.0,
+     -3.0
+    ]
+   },
+   {
+    "name": "tent_2",
+    "role": "tent_2",
+    "parent": "body",
+    "pivot": [
+     2,
+     4.0,
+     -3.0
+    ]
+   },
+   {
+    "name": "tent_3",
+    "role": "tent_3",
+    "parent": "body",
+    "pivot": [
+     -3.25,
+     4.0,
+     0.0
+    ]
+   },
+   {
+    "name": "tent_4",
+    "role": "tent_4",
+    "parent": "body",
+    "pivot": [
+     3.25,
+     4.0,
+     0.0
+    ]
+   },
+   {
+    "name": "tent_5",
+    "role": "tent_5",
+    "parent": "body",
+    "pivot": [
+     -2,
+     4.0,
+     3.0
+    ]
+   },
+   {
+    "name": "tent_6",
+    "role": "tent_6",
+    "parent": "body",
+    "pivot": [
+     2,
+     4.0,
+     3.0
+    ]
+   }
+  ],
+  "sleep_head": false
  },
  "star_buddy": {
   "walk": false,
-  "scale": 0.689,
-  "feet": 2.5,
-  "top": 13.5,
+  "scale": 0.761,
+  "feet": 1.63,
+  "top": 14.38,
   "neck": [
    8.0,
-   3.0,
-   6.0
+   5.63,
+   6.25
   ],
-  "poses": [
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   4.0,
+   -1.75
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 12.75,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     6.5,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -3,
+     7.0,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     3,
+     7.0,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.75,
+     3.75,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.75,
+     3.75,
+     0.0
+    ]
+   }
+  ],
+  "sleep_head": false
  },
  "baby_dragon": {
   "walk": false,
-  "scale": 0.655,
-  "feet": 1.0,
-  "top": 15.0,
+  "scale": 0.827,
+  "feet": 1.75,
+  "top": 14.25,
   "neck": [
-   7.5,
-   5.5,
-   4.0
+   8.0,
+   6.0,
+   5.03
   ],
-  "poses": [
-   "flap1",
-   "flap2",
-   "sleep"
-  ]
+  "neck_pet": [
+   0,
+   4.25,
+   -3.0
+  ],
+  "poses": [],
+  "biped": false,
+  "height": 12.5,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     2.0,
+     3.75
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     4.5,
+     -1.75
+    ]
+   },
+   {
+    "name": "wing_l",
+    "role": "wing_l",
+    "parent": "body",
+    "pivot": [
+     -2.5,
+     6.0,
+     0.25
+    ]
+   },
+   {
+    "name": "wing_r",
+    "role": "wing_r",
+    "parent": "body",
+    "pivot": [
+     2.5,
+     6.0,
+     0.25
+    ]
+   },
+   {
+    "name": "leg_fl",
+    "role": "leg_fl",
+    "parent": "body",
+    "pivot": [
+     -1.5,
+     2.5,
+     -1.0
+    ]
+   },
+   {
+    "name": "leg_fr",
+    "role": "leg_fr",
+    "parent": "body",
+    "pivot": [
+     1.5,
+     2.5,
+     -1.0
+    ]
+   },
+   {
+    "name": "leg_bl",
+    "role": "leg_bl",
+    "parent": "body",
+    "pivot": [
+     -1.5,
+     2.5,
+     2.0
+    ]
+   },
+   {
+    "name": "leg_br",
+    "role": "leg_br",
+    "parent": "body",
+    "pivot": [
+     1.5,
+     2.5,
+     2.0
+    ]
+   },
+   {
+    "name": "tail",
+    "role": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     4.5,
+     3.75
+    ]
+   }
+  ],
+  "sleep_head": true
  }
 }
