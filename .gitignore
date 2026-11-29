@@ -4,3 +4,4 @@ preview_*.png
 claude-design-*.md
 __pycache__/
 incoming/
+art-queue.html

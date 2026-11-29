@@ -1,0 +1,114 @@
+<title>Cosmic Art Queue</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: one column of numbered cards (a real sequence: send them in this order), the prompt in a scrolling box,
+     the Copy button the loudest thing on each card. Dark-first: deep space, like the server's own spawn. */
+  :root {
+    color-scheme: dark;
+    --bg: #120d24; --panel: #1c1436; --panel-2: #251a47; --line: #3a2c68;
+    --fg: #ece8fb; --muted: #a79fc9;
+    --purple: #a855f7; --cyan: #22d3ee; --gold: #ffd54a; --done: #6ee7a8; --on-accent: #1a1030;
+    --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --bg: #f6f3ff; --panel: #ffffff; --panel-2: #f0eafe; --line: #d9cff5;
+      --fg: #1f1638; --muted: #5f5685;
+      --purple: #7c3aed; --cyan: #0e7490; --gold: #a16207; --done: #15803d; --on-accent: #ffffff;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f3ff; --panel: #ffffff; --panel-2: #f0eafe; --line: #d9cff5;
+    --fg: #1f1638; --muted: #5f5685;
+    --purple: #7c3aed; --cyan: #0e7490; --gold: #a16207; --done: #15803d; --on-accent: #ffffff;
+  }
+  body {
+    background: var(--bg); color: var(--fg); font: 400 16px/1.55 var(--body);
+    padding-block: 2rem 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 52rem; margin-inline: auto; display: flex; flex-direction: column; gap: 1.25rem; }
+  h1 { font: 700 2rem/1.15 var(--display); margin: 0; text-wrap: balance; }
+  h1 span { color: var(--gold); }
+  .intro { color: var(--muted); margin: 0.4rem 0 0; max-width: 60ch; }
+  .progress { display: flex; align-items: center; gap: 0.75rem; font: 500 0.95rem var(--body); color: var(--muted); }
+  .bar { flex: 1; height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--done); transition: width 0.3s ease; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+  .card.is-sent { border-color: var(--done); }
+  .card header { display: flex; gap: 0.9rem; align-items: flex-start; flex-wrap: wrap; }
+  .step { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--purple); color: var(--on-accent); font: 700 1.1rem var(--display); }
+  .card.is-sent .step { background: var(--done); }
+  .head { flex: 1 1 16rem; min-width: 0; }
+  h2 { font: 700 1.25rem/1.25 var(--display); margin: 0; }
+  .what { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .count { flex: none; font: 500 0.8rem var(--body); letter-spacing: 0.02em; color: var(--cyan); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; white-space: nowrap; }
+  pre { margin: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; font: 400 0.78rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9.5rem; overflow: auto; min-width: 0; }
+  pre.open { max-height: none; }
+  .row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+  button { font: 600 0.95rem var(--body); border-radius: 8px; padding: 0.6rem 1.1rem; cursor: pointer; border: 1px solid transparent; }
+  .copy { background: var(--gold); color: var(--on-accent); }
+  :root[data-theme="light"] .copy, .copy.ok { color: var(--on-accent); }
+  .copy.ok { background: var(--done); }
+  .more { background: transparent; color: var(--fg); border-color: var(--line); }
+  .sent { margin-left: auto; display: flex; gap: 0.5rem; align-items: center; font-weight: 500; cursor: pointer; }
+  .sent input { width: 1.15rem; height: 1.15rem; accent-color: var(--done); }
+  button:focus-visible, pre:focus-visible, .sent input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  footer { color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  footer strong { color: var(--fg); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<main>
+  <div>
+    <h1>Cosmic <span>Art Queue</span></h1>
+    <p class="intro">Τα prompts για το Claude Design που περιμένουν, με τη σειρά. Πάτα «Αντιγραφή prompt», κάνε επικόλληση στο Claude Design, και στείλε πίσω στον Claude το zip που θα σου δώσει.</p>
+  </div>
+  <div class="progress" aria-live="polite"><span id="progress-text">0 από <!--TOTAL--> σταλμένα</span><div class="bar"><i id="progress-bar"></i></div></div>
+<!--CARDS-->
+  <footer>
+    <strong>Μετά:</strong> όταν το Claude Design τελειώσει, κατέβασε το zip και σύρε το στη συνομιλία με τον Claude. Τα βάζει στο pack και ανεβαίνουν στον server. Μέχρι τότε τα cosmetics δείχνουν με προσωρινά χρώματα.
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    function load(key) { try { return localStorage.getItem('cosmic-art-queue:' + key) === '1'; } catch (e) { return false; } }
+    function save(key, on) { try { localStorage.setItem('cosmic-art-queue:' + key, on ? '1' : '0'); } catch (e) {} }
+    function progress() {
+      var done = cards.filter(function (c) { return c.classList.contains('is-sent'); }).length;
+      document.getElementById('progress-text').textContent = done + ' από ' + cards.length + ' σταλμένα';
+      document.getElementById('progress-bar').style.width = (cards.length ? done / cards.length * 100 : 0) + '%';
+    }
+    cards.forEach(function (card) {
+      var key = card.dataset.key, box = card.querySelector('.sent input'), pre = card.querySelector('pre');
+      var copy = card.querySelector('.copy'), more = card.querySelector('.more');
+      box.checked = load(key);
+      card.classList.toggle('is-sent', box.checked);
+      box.addEventListener('change', function () { card.classList.toggle('is-sent', box.checked); save(key, box.checked); progress(); });
+      more.addEventListener('click', function () {
+        var open = pre.classList.toggle('open');
+        more.textContent = open ? 'Μάζεψε το κείμενο' : 'Δείξε όλο το κείμενο';
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      copy.addEventListener('click', function () {
+        function ok() { copy.textContent = 'Αντιγράφηκε ✓'; copy.classList.add('ok'); setTimeout(function () { copy.textContent = 'Αντιγραφή prompt'; copy.classList.remove('ok'); }, 2200); }
+        function select() { // the clipboard was refused: select the text so Ctrl+C works
+          pre.classList.add('open');
+          var range = document.createRange(); range.selectNodeContents(pre);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+          copy.textContent = 'Επιλέχθηκε: πάτα Ctrl+C';
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(ok, select);
+        else select();
+      });
+    });
+    progress();
+  })();
+</script>
