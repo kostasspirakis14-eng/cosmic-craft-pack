@@ -11,6 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
+    ("claude-design-npcs.md", "Οι 4 χαρακτήρες του spawn",
+     "Ο μάγος (Enchanter), το ρομπότ (τράπεζα), ο εξωγήινος (αυγά) και ο ψαράς: πρόσωπα που ανοιγοκλείνουν τα μάτια, "
+     "ρούχα, καπέλα, και όσα λάμπουν (κρύσταλλος, οθόνη, κεραίες).", "4 χαρακτήρες · 28 εικόνες"),
 ]
 
 

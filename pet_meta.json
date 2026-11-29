@@ -1314,5 +1314,353 @@
    }
   ],
   "sleep_head": true
+ },
+ "npc_wizard": {
+  "walk": true,
+  "scale": 0.947,
+  "feet": -4.25,
+  "top": 20.25,
+  "neck": [
+   8.0,
+   4.75,
+   5.5
+  ],
+  "neck_pet": [
+   0,
+   9.0,
+   -2.5
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 24.5,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     7.0,
+     0.0
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     10.5,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -3.75,
+     10.0,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     3.75,
+     10.0,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.5,
+     1.5,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.5,
+     1.5,
+     0.0
+    ]
+   },
+   {
+    "name": "staff",
+    "role": "extra",
+    "parent": "arm_r",
+    "pivot": [
+     4.5,
+     6.0,
+     -1.5
+    ]
+   }
+  ],
+  "sleep_head": true
+ },
+ "npc_robot": {
+  "walk": true,
+  "scale": 1.12,
+  "feet": -2.0,
+  "top": 18.0,
+  "neck": [
+   8.0,
+   7.0,
+   5.0
+  ],
+  "neck_pet": [
+   0,
+   9.0,
+   -3.0
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 20.0,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     6.5,
+     0.0
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     10.5,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -4.25,
+     9.5,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     4.25,
+     9.5,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.5,
+     1.5,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.5,
+     1.5,
+     0.0
+    ]
+   }
+  ],
+  "sleep_head": true
+ },
+ "npc_alien": {
+  "walk": true,
+  "scale": 1.015,
+  "feet": -2.25,
+  "top": 18.25,
+  "neck": [
+   8.0,
+   5.75,
+   5.5
+  ],
+  "neck_pet": [
+   0,
+   8.0,
+   -2.5
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 20.5,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     6.0,
+     0.0
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     9.0,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -3.25,
+     8.5,
+     0.0
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     3.25,
+     8.5,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.25,
+     3.0,
+     0.0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.25,
+     3.0,
+     0.0
+    ]
+   }
+  ],
+  "sleep_head": true
+ },
+ "npc_fisher": {
+  "walk": true,
+  "scale": 1.237,
+  "feet": -1.38,
+  "top": 17.37,
+  "neck": [
+   8.0,
+   7.62,
+   7.62
+  ],
+  "neck_pet": [
+   0,
+   9.0,
+   -0.5
+  ],
+  "poses": [],
+  "biped": true,
+  "height": 18.75,
+  "parts": [
+   {
+    "name": "body",
+    "role": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     6.5,
+     2.0
+    ]
+   },
+   {
+    "name": "head",
+    "role": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     10.0,
+     2.0
+    ]
+   },
+   {
+    "name": "arm_l",
+    "role": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -3.75,
+     9.5,
+     2.0
+    ]
+   },
+   {
+    "name": "arm_r",
+    "role": "arm_r",
+    "parent": "body",
+    "pivot": [
+     3.75,
+     9.5,
+     2.0
+    ]
+   },
+   {
+    "name": "leg_l",
+    "role": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -1.5,
+     3.5,
+     2.0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "role": "leg_r",
+    "parent": "body",
+    "pivot": [
+     1.5,
+     3.5,
+     2.0
+    ]
+   },
+   {
+    "name": "rod",
+    "role": "extra",
+    "parent": "arm_r",
+    "pivot": [
+     4.75,
+     5.0,
+     0.5
+    ]
+   }
+  ],
+  "sleep_head": true
  }
 }

@@ -25,7 +25,7 @@ import re
 
 from PIL import Image
 
-from cos_art import (BLINK, GOLD, INK, WHITE, bounds, centre, cheeks, disc, face, moved, pulse, put, rect, shift,
+from cos_art import (CYAN, BLINK, GOLD, INK, WHITE, bounds, centre, cheeks, disc, face, moved, pulse, put, rect, shift,
                      silhouette, speckle, star_shape, tex, tiger_stripes, to_gold, twinkle, tx)
 from cos_art import write_cosmic
 from cosmetics import FACES, PARTS, blank, box, cosmic, glint, gui_pose, locked, model, part, save_parts, shade, shiny
@@ -240,6 +240,56 @@ def baby_dragon():
             P("tail", "body", (0, 4, 4), B(-1.25, 2.75, 3.75, 1.25, 5.25, 7, "scale", rot=up), B(-1, 3, 7, 1, 5, 10, "scale", rot=up),
               B(-0.75, 3.25, 10, 0.75, 4.75, 12.5, "scale", rot=up), B(-1.5, 3.5, 12.5, 1.5, 4.5, 14.25, "horn", rot=up),
               B(-0.5, 5.25, 4.75, 0.5, 6, 5.75, "horn", rot=up))]
+
+
+# ---------------- the NPCs of the spawn (the plugin's Npcs.java stands them up; never shiny, never cosmic) ----------------
+
+@pet("npc_wizard", walk=True, biped=True, size=1.45, neck=(0, 9, -2.5))
+def npc_wizard():
+    """The Enchanter: a robe that widens to the ground, a white beard, a tall pointed hat, a staff with a glowing crystal."""
+    return [P("body", None, (0, 7, 0), B(-3, 4.5, -2, 3, 10.5, 2, tx("robe", north="robe_front")), B(-3.5, 1.5, -2.5, 3.5, 4.5, 2.5, "robe")),
+            P("head", "body", (0, 10.5, 0), B(-3.5, 10.5, -3.5, 3.5, 17, 3.5, tx("skin", north="face")),
+              B(-2, 9, -4, 2, 12, -3.5, "beard"),
+              B(-5.5, 16.5, -5.5, 5.5, 17.5, 5.5, "hat"), B(-3, 17.5, -3, 3, 20, 3, "hat"), B(-2, 20, -2, 2, 22.5, 2, "hat"),
+              B(-1, 22.5, -0.5, 1, 24.5, 1.5, "hat")),
+            LR("arm_", "body", (3.75, 10, 0), B(3, 5.5, -1, 4.5, 10, 1, "robe")),
+            LR("leg_", "body", (1.5, 1.5, 0), B(0.5, 0, -1.25, 2.5, 1.5, 1.25, "boot")),
+            P("staff", "arm_r", (4.5, 6, -1.5), B(4.25, 1, -2, 5, 14, -1.25, "staff"), B(3.75, 14, -2.5, 5.5, 15.75, -0.75, "crystal", light=12))]
+
+
+@pet("npc_robot", walk=True, biped=True, size=1.4, neck=(0, 9, -3))
+def npc_robot():
+    """The Banker: a boxy body with a screen on its chest, a wide head with a visor, an antenna with a light, clamp hands."""
+    return [P("body", None, (0, 6.5, 0), B(-3.5, 3, -2.5, 3.5, 10, 2.5, tx("metal", north="chest")), B(-2.5, 1.5, -2, 2.5, 3, 2, "dark")),
+            P("head", "body", (0, 10.5, 0), B(-1, 10, -1, 1, 10.5, 1, "dark"),
+              B(-4, 10.5, -3.5, 4, 16.5, 3.5, tx("metal", north="face")),
+              B(-0.5, 16.5, -0.5, 0.5, 18.5, 0.5, "dark"), B(-1, 18.5, -1, 1, 20, 1, "light", light=14),
+              B(-4.75, 12.5, -1, -4, 14.5, 1, "dark"), B(4, 12.5, -1, 4.75, 14.5, 1, "dark")),
+            LR("arm_", "body", (4.25, 9.5, 0), B(3.5, 5, -1, 5, 9.5, 1, "metal"), B(3.75, 3.5, -1.25, 4.75, 5, 1.25, "dark")),
+            LR("leg_", "body", (1.5, 1.5, 0), B(0.5, 0, -1.5, 2.5, 1.5, 1.5, "metal"))]
+
+
+@pet("npc_alien", walk=True, biped=True, size=1.3, neck=(0, 8, -2.5))
+def npc_alien():
+    """The egg keeper: a small body in a suit, a big green head with huge dark eyes, two antennae with glowing tips."""
+    stalk, tip = B(1.75, 17, -0.25, 2.25, 19.5, 0.25, "skin"), B(1.5, 19.5, -0.5, 2.5, 20.5, 0.5, "tip", light=14)
+    return [P("body", None, (0, 6, 0), B(-2.5, 3, -1.75, 2.5, 9, 1.75, tx("suit", north="suit_front"))),
+            P("head", "body", (0, 9, 0), B(-4, 9, -3.5, 4, 17, 3.5, tx("skin", north="face")), mirror(stalk), stalk, mirror(tip), tip),
+            LR("arm_", "body", (3.25, 8.5, 0), B(2.5, 4.5, -0.75, 4, 8.5, 0.75, "skin")),
+            LR("leg_", "body", (1.25, 3, 0), B(0.5, 0, -1, 2, 3, 1, "suit"))]
+
+
+@pet("npc_fisher", walk=True, biped=True, size=1.45, neck=(0, 9, -2.5))
+def npc_fisher():
+    """The fisher: a yellow raincoat, a wide straw hat, rubber boots, a rod held out in front with a bobber on its line."""
+    up = turned("x", 22.5, 4.75, 5, -1.5)
+    return [P("body", None, (0, 6.5, 0), B(-3, 3.5, -2, 3, 10, 2, tx("coat", north="coat_front"))),
+            P("head", "body", (0, 10, 0), B(-3.5, 10, -3.5, 3.5, 16.5, 3.5, tx("skin", north="face")),
+              B(-5.5, 16, -5.5, 5.5, 16.75, 5.5, "hat"), B(-3, 16.75, -3, 3, 18.75, 3, "hat")),
+            LR("arm_", "body", (3.75, 9.5, 0), B(3, 5, -1, 4.5, 9.5, 1, "coat")),
+            LR("leg_", "body", (1.5, 3.5, 0), B(0.5, 0, -1.25, 2.5, 3.5, 1.25, "boot")),
+            P("rod", "arm_r", (4.75, 5, -1.5), B(4.5, 4.75, -10, 5, 5.25, -1.5, "rod", rot=up),
+              B(4.625, 2, -9.5, 4.875, 8.25, -9.25, "line"), B(4.375, 1, -9.75, 5.125, 2, -9, "bobber"))]
 
 
 # ---------------- placeholder textures ----------------
@@ -516,6 +566,64 @@ def textures():
     T("baby_dragon", "horn", rect(tex((216, 210, 232), "bdh", 0.04), 0, 12, 15, 15, (150, 140, 175)))
 
 
+    # ---- the NPCs
+    robe, skin = (104, 58, 190), (244, 204, 170)
+    faces("npc_wizard", face(skin, "nwf", mouth_kind="smile", blush=False))
+    T("npc_wizard", "skin", tex(skin, "nws", 0.03))
+    T("npc_wizard", "robe", twinkle(robe, "nwr", 8, 5, bright=(255, 240, 160)), 3)
+    T("npc_wizard", "robe_front", rect(rect(tex(robe, "nwq", 0.05), 0, 9, 15, 10, GOLD), 7, 8, 8, 11, (255, 246, 184)))
+    T("npc_wizard", "beard", tex((240, 240, 248), "nwb", 0.04))
+    T("npc_wizard", "hat", twinkle(shade(robe, 0.85), "nwh", 8, 4, bright=(255, 240, 160)), 3)
+    T("npc_wizard", "boot", tex((60, 40, 70), "nwo", 0.05))
+    T("npc_wizard", "staff", tex((122, 84, 50), "nwt", 0.06))
+    T("npc_wizard", "crystal", breathe(tex(CYAN, "nwc", 0.05), 0.25), GLOW)
+
+    metal, screen = (176, 184, 208), (16, 18, 30)
+
+    def led(shut):
+        f = rect(tex((28, 30, 46), "nrf", 0.03), 1, 3, 14, 12, screen)
+        for x in (3, 9):
+            if shut:
+                rect(f, x, 8, x + 3, 8, CYAN)
+            else:
+                put(rect(f, x, 6, x + 3, 9, CYAN), [(x, 6)], WHITE)
+        return rect(f, 6, 11, 9, 11, CYAN)
+    faces("npc_robot", [led(False), led(True)])
+    T("npc_robot", "metal", put(tex(metal, "nrm", 0.04), [(1, 1), (14, 1), (1, 14), (14, 14)], shade(metal, 0.6)))
+    chest = rect(tex(metal, "nrc", 0.04), 3, 3, 12, 11, screen)
+    coin = [(7, 5), (8, 5), (6, 6), (9, 6), (6, 7), (9, 7), (7, 8), (8, 8)]
+    T("npc_robot", "chest", [put(chest.copy(), coin, shade(GOLD, 0.7 + 0.3 * math.sin(i / 8 * 2 * math.pi))) for i in range(8)], 3)
+    T("npc_robot", "light", breathe(tex(GOLD, "nrl", 0.04), 0.3), GLOW)
+    T("npc_robot", "dark", tex((58, 60, 80), "nrd", 0.05))
+
+    green, suit = (120, 220, 110), (150, 140, 200)
+
+    def alien_face(shut):
+        f = tex(green, "naf", 0.04)
+        for x in (2, 9):
+            if shut:
+                rect(f, x, 8, x + 4, 8, INK)
+            else:
+                put(rect(f, x, 5, x + 4, 10, INK), [(x + 1, 6), (x + 2, 6), (x + 1, 7)], WHITE)
+        return put(f, [(6, 12), (7, 13), (8, 13), (9, 12)], shade(green, 0.5))
+    faces("npc_alien", [alien_face(False), alien_face(True)])
+    T("npc_alien", "skin", tex(green, "nas", 0.05))
+    T("npc_alien", "suit", tex(suit, "nau", 0.04))
+    T("npc_alien", "suit_front", spots(rect(tex(suit, "nav", 0.04), 0, 7, 15, 8, shade(suit, 0.7)), GOLD, [(8, 4, 2)]))
+    T("npc_alien", "tip", breathe(tex(CYAN, "nat", 0.05), 0.3), GLOW)
+
+    tan, coat = (238, 190, 150), (250, 200, 60)
+    faces("npc_fisher", face(tan, "nff", mouth_kind="smile"))
+    T("npc_fisher", "skin", tex(tan, "nfs", 0.03))
+    T("npc_fisher", "coat", tex(coat, "nfc", 0.05))
+    T("npc_fisher", "coat_front", put(rect(tex(coat, "nfd", 0.05), 7, 0, 8, 15, shade(coat, 0.75)), [(5, 3), (5, 8), (5, 13)], (90, 70, 40)))
+    T("npc_fisher", "hat", lines(tex((226, 196, 120), "nfh", 0.05), (190, 150, 80), ys=(3, 7, 11, 15)))
+    T("npc_fisher", "boot", tex((50, 70, 120), "nfb", 0.05))
+    T("npc_fisher", "rod", tex((120, 82, 46), "nfr", 0.06))
+    T("npc_fisher", "line", tex((240, 240, 240), "nfl", 0.02))
+    T("npc_fisher", "bobber", rect(tex((230, 60, 60), "nfo", 0.04), 0, 8, 15, 15, WHITE))
+
+
 # ---------------- building and checking ----------------
 
 def rig(name):
@@ -574,8 +682,10 @@ def write(out, src, meta_path):
     cutouts = set()
     for n in MINE:  # gold copies for the shiny pets; dark copies of the see-through ones for the locked models
         img = Image.open(tex_dir / f"{n}.png").convert("RGBA")
-        made = {"gold": to_gold(img)}
-        write_cosmic(tex_dir, n, src)
+        made = {}
+        if not n.startswith("npc_"):  # a pet: its shiny and its cosmic look
+            made["gold"] = to_gold(img)
+            write_cosmic(tex_dir, n, src)
         if img.getextrema()[3][0] == 0:
             cutouts.add(n)
             made["locked"] = silhouette(img)
@@ -616,16 +726,18 @@ def write(out, src, meta_path):
             for ident, v in variants.items():
                 m = built(name, v)
                 emit(f"{name}/{ident}", m)
-                emit(f"{name}_shiny/{ident}", shiny(m))
-                emit(f"{name}_cosmic/{ident}", cosmic(m))
+                if not name.startswith("npc_"):
+                    emit(f"{name}_shiny/{ident}", shiny(m))
+                    emit(f"{name}_cosmic/{ident}", cosmic(m))
         whole = copy.deepcopy([e for p in parts for e in p["els"]])
         lo, hi = bounds(whole)
         (neck_c,) = centre(whole, neck)
         m = built(name, whole)
         m["display"]["gui"] = gui_pose(whole, (25, 145, 0))
         emit(name, m)
-        emit(name + "_shiny", shiny(m))
-        emit(name + "_cosmic", cosmic(m))
+        if not name.startswith("npc_"):
+            emit(name + "_shiny", shiny(m))
+            emit(name + "_cosmic", cosmic(m))
         emit(name + "_locked", locked(m, cutouts))
         clo, chi = bounds(whole)
         meta[name] = {"walk": opt["walk"], "scale": round(opt["size"] * 16 / max(h - l for l, h in zip(lo, hi)), 3),
@@ -634,7 +746,7 @@ def write(out, src, meta_path):
                       "parts": [{k: p[k] for k in ("name", "role", "parent", "pivot")} for p in parts],
                       "sleep_head": f"{name}/head_sleep" in written}
         for p in parts:  # every part of every pet, plain and shiny
-            for ident in (f"{name}/{p['name']}", f"{name}_shiny/{p['name']}", f"{name}_cosmic/{p['name']}"):
+            for ident in (f"{name}/{p['name']}",) if name.startswith("npc_") else (f"{name}/{p['name']}", f"{name}_shiny/{p['name']}", f"{name}_cosmic/{p['name']}"):
                 for kind in ("models", "items"):
                     assert (out / f"assets/cosmic/{kind}/cosmetic/{ident}.json").exists(), ident
     old = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
