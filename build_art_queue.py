@@ -11,9 +11,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
-    ("claude-design-eggs-evolve.md", "Κοινό Αυγό, Γαλαξιακό Αυγό και αύρα Evolve",
-     "Τα δύο νέα αυγά σε 3 στάδια το καθένα (ολόκληρο, ραγισμένο, που σπάει) και οι δύο δακτύλιοι φωτός κάτω από τα ζώα "
-     "που έκαναν Evolve.", "10 εικόνες"),
     ("claude-design-cosmic-mutation.md", "Cosmic mutation: ο ζωντανός γαλαξίας",
      "Δύο κινούμενα textures που βάφουν ΟΛΑ τα ζώα στην Cosmic εκδοχή τους: το νεφέλωμα που κυλάει και τα αστέρια που "
      "αναβοσβήνουν από πάνω.", "2 εικόνες"),

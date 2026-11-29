@@ -217,17 +217,29 @@ def star_buddy():
             LR("leg_", "body", (1.75, 3.25, 0), B(0.5, 1, -1.25, 3, 3.25, 1.25, "skin", rot=leg, light=6), B(1, -0.5, -1, 2.5, 1, 1, "skin", rot=leg, light=6))]
 
 
-@pet("baby_dragon", walk=False, size=0.85, neck=(0, 4.25, -2.75))
+@pet("baby_dragon", walk=False, size=1.2, neck=(0, 6.5, -4.25))
 def baby_dragon():
-    up = turned("x", -22.5, 0, 4.5, 4)
-    horn = B(1.5, 10, -3.5, 2.5, 12.5, -2.5, "horn")
-    return [P("body", None, (0, 2, 4), B(-2.5, 2, -2, 2.5, 6.5, 4, tx("scale", down="belly"))),
-            P("head", "body", (0, 4.5, -1.5), B(-3.5, 4.5, -6.5, 3.5, 10.5, -1.5, tx("scale", north="face")),
-              B(-1.75, 4.75, -8, 1.75, 7, -6.5, tx("scale", north="snout", down="belly")), mirror(horn), horn),
-            LR("wing_", "body", (2.5, 6, 0.5), B(2.5, 6, -2, 7.5, 6, 3, "wing", ("up", "down"), rot=turned("z", 22.5, 2.5, 6, 0.5))),
-            LR("leg_f", "body", (1.5, 2.5, -0.75), B(0.75, 0, -1.5, 2.25, 2.5, 0, "scale")),
-            LR("leg_b", "body", (1.5, 2.5, 2.25), B(0.75, 0, 1.5, 2.25, 2.5, 3, "scale")),
-            P("tail", "body", (0, 4.5, 4), B(-1, 3.5, 3.75, 1, 5.5, 6.5, "scale", rot=up), B(-0.75, 3.75, 6.5, 0.75, 5.25, 8.5, "scale", rot=up))]
+    """A dragon's outline, not a cat with horns (the user: "it does not even look like a dragon"): the head up on a neck
+    with a long muzzle, horns swept back and cheek spikes, wide wings on an arm bone, plates down the spine, clawed feet
+    and a long tapering tail with an arrow tip. The same seven textures as before."""
+    up = turned("x", -22.5, 0, 4, 4)          # the tail rises
+    back = turned("x", 22.5, 1.75, 12.5, -3)  # the horns lean back
+    wing = turned("z", 22.5, 2.5, 6, -0.5)    # the wings lifted (the plugin flaps them from here)
+    horn = B(1.25, 12.5, -3.5, 2.25, 15.25, -2.5, "horn", rot=back)
+    cheek = B(3, 9.5, -3, 4, 10.75, -2, "horn")
+    return [P("body", None, (0, 2, 4), B(-2.5, 2, -2.5, 2.5, 6, 4, tx("scale", north="belly", down="belly")),
+              B(-1.5, 5, -4, 1.5, 8.25, -1.75, tx("scale", north="belly")),                                        # the neck
+              B(-0.5, 6, -0.75, 0.5, 7, 0.25, "horn"), B(-0.5, 6, 1, 0.5, 7.25, 2, "horn"), B(-0.5, 6, 2.75, 0.5, 7, 3.75, "horn")),  # spine plates
+            P("head", "body", (0, 8.5, -2.75), B(-3, 8, -6.5, 3, 12.5, -1.5, tx("scale", north="face")),
+              B(-1.75, 7.75, -10, 1.75, 9.75, -6.5, tx("scale", north="snout", down="belly")),                  # the muzzle, under the eyes
+              mirror(horn), horn, mirror(cheek), cheek, B(-0.5, 12.5, -5, 0.5, 13.25, -4, "horn")),
+            LR("wing_", "body", (2.5, 6, -0.5), B(2.5, 5.75, -1.5, 7, 6.5, -0.5, "scale", rot=wing),            # the arm bone
+               B(2.5, 6.125, -1, 11, 6.125, 5.5, "wing", ("up", "down"), rot=wing)),
+            LR("leg_f", "body", (1.5, 2.5, -1.5), B(0.75, 0, -2.25, 2.25, 2.5, -0.75, "scale"), B(0.75, 0, -2.75, 2.25, 0.75, -2.25, "horn")),
+            LR("leg_b", "body", (1.5, 2.5, 2.75), B(0.75, 0, 2, 2.25, 2.5, 3.5, "scale"), B(0.75, 0, 1.5, 2.25, 0.75, 2, "horn")),
+            P("tail", "body", (0, 4, 4), B(-1.25, 2.75, 3.75, 1.25, 5.25, 7, "scale", rot=up), B(-1, 3, 7, 1, 5, 10, "scale", rot=up),
+              B(-0.75, 3.25, 10, 0.75, 4.75, 12.5, "scale", rot=up), B(-1.5, 3.5, 12.5, 1.5, 4.5, 14.25, "horn", rot=up),
+              B(-0.5, 5.25, 4.75, 0.5, 6, 5.75, "horn", rot=up))]
 
 
 # ---------------- placeholder textures ----------------
