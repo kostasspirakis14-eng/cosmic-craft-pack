@@ -11,9 +11,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
-    ("claude-design-pets-1.md", "Pets 1: axolotl, τιγράκι, αλεπού, κόκκινο πάντα, capybara",
-     "Τα πέντε pets που περπατάνε με τέσσερα πόδια: πρόσωπα που ανοιγοκλείνουν τα μάτια (και το πρόσωπο του ύπνου), "
-     "γούνα, αυτιά, πόδια, ουρές, και το πορτοκάλι του capybara.", "5 pets · 38 εικόνες"),
     ("claude-design-pets-2.md", "Pets 2: πιγκουίνος, βάτραχος, T-Rex, γατάκι αστροναύτης",
      "Ο μικρός πιγκουίνος, ο βάτραχος με το μανιτάρι, το μωρό T-Rex και το γατάκι με τη γυάλινη φούσκα και τη στολή.",
      "4 pets · 33 εικόνες"),
