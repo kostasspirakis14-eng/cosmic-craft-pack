@@ -23,6 +23,15 @@ UI_ICONS = ["tab_hats", "tab_pets", "tab_back", "tab_balloons", "tab_trails", "t
             "tab_outfits", "btn_prev", "btn_next", "btn_filter", "btn_sort", "btn_coins", "btn_takeoff", "btn_gift", "btn_name",
             "btn_info", "btn_outfit"]
 WINGS = ["angel_wings", "bat_wings", "butterfly_wings"]
+# the rare fish of the plugin's Fishing.java (same ids): body colour, fin colour
+FISH = {"moon_minnow": ((200, 205, 230), (140, 150, 200)), "star_sardine": ((255, 220, 120), (230, 170, 60)),
+        "nebula_trout": ((190, 120, 240), (120, 70, 190)), "comet_carp": ((255, 150, 90), (220, 90, 50)),
+        "plasma_puffer": ((120, 240, 220), (40, 170, 170)), "saturn_salmon": ((255, 140, 150), (230, 190, 90)),
+        "astro_eel": ((120, 200, 255), (60, 110, 220)), "void_angler": ((70, 50, 110), (34, 211, 238)),
+        "galaxy_ray": ((140, 90, 230), (240, 110, 220)), "solar_swordfish": ((255, 200, 60), (255, 120, 40)),
+        "black_hole_bass": ((52, 40, 80), (168, 85, 247)), "supernova_shark": ((236, 236, 255), (255, 90, 90)),
+        "cosmic_koi": ((255, 250, 240), (255, 120, 60))}
+FISH_ICONS = ["fish_" + k for k in FISH]
 # vanilla equipment assets with humanoid layers that a chestplate can use (26.3 jar; turtle_scute is helmet-only)
 MATERIALS = ["leather", "chainmail", "iron", "gold", "diamond", "netherite", "copper"]
 
@@ -298,6 +307,21 @@ FRAMES = {"angel_wings": (4, 5), "bat_wings": (4, 4), "butterfly_wings": (8, 3),
           **{n: (12, 2) for n in NAMES}}  # frames, frametime
 
 
+def fish_frames(name):
+    """A plain little fish looking left, in its two colours, a glint crossing it now and then (a placeholder)."""
+    body, fin = FISH[name[5:]]
+    f = blank()
+    for x in range(16):
+        for y in range(16):
+            if ((x - 6.5) / 5.5) ** 2 + ((y - 8) / 3.2) ** 2 <= 1:
+                put(f, [(x, y)], body if y <= 8 else shade(body, 0.8))
+    for i, x in enumerate(range(11, 15)):                    # the tail fans out
+        put(f, [(x, y) for y in range(8 - i, 9 + i)], fin)
+    put(f, [(6, 4), (7, 4), (8, 4), (7, 3)], fin)            # a fin on its back
+    put(f, [(3, 7)], INK)                                    # the eye
+    return [outline(f)] * 10 + [outline(glint(f, i / 5)) for i in range(6)]
+
+
 def icon_frames(name):
     n, _ = FRAMES.get(name, (1, 1))
     return [outline(draw(name, i / n)) for i in range(n)]
@@ -380,7 +404,7 @@ def write(out, src):
             (tex / f"{name}.png.mcmeta").write_text(json.dumps({"animation": {"frametime": frametime}}), encoding="utf-8")
 
     names = []
-    for name in COSMETIC_ICONS + UI_ICONS:
+    for name in COSMETIC_ICONS + UI_ICONS + FISH_ICONS:
         art = src / "cosmetics" / f"icon_{name}.png"
         if art.exists():  # Claude Design art wins, with its .mcmeta
             Image.open(art).convert("RGBA").save(tex / f"{name}.png")
@@ -388,9 +412,9 @@ def write(out, src):
             if meta.exists():
                 (tex / f"{name}.png.mcmeta").write_text(meta.read_text(encoding="utf-8"), encoding="utf-8")
         else:
-            save(name, icon_frames(name), FRAMES.get(name, (1, 1))[1])
+            save(name, *((fish_frames(name), 2) if name in FISH_ICONS else (icon_frames(name), FRAMES.get(name, (1, 1))[1])))
         names.append(name)
-        if name in COSMETIC_ICONS:
+        if name in COSMETIC_ICONS or name in FISH_ICONS:  # a shadow for what is not unlocked (or not caught) yet
             silhouette(Image.open(tex / f"{name}.png")).save(tex / f"{name}_locked.png")
             if (tex / f"{name}.png.mcmeta").exists():
                 (tex / f"{name}_locked.png.mcmeta").write_text((tex / f"{name}.png.mcmeta").read_text(encoding="utf-8"), encoding="utf-8")

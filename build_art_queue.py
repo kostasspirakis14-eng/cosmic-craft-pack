@@ -11,6 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
+    ("claude-design-fish.md", "Τα 13 σπάνια ψάρια",
+     "Ένα εικονίδιο για κάθε ψάρι του ψαρέματος (από Moon Minnow μέχρι Cosmic Koi), το καθένα με δικό του περίγραμμα "
+     "και μια μικρή κίνηση.", "13 εικονίδια"),
 ]
 
 
