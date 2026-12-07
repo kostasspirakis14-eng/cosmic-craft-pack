@@ -32,6 +32,7 @@ FISH = {"moon_minnow": ((200, 205, 230), (140, 150, 200)), "star_sardine": ((255
         "black_hole_bass": ((52, 40, 80), (168, 85, 247)), "supernova_shark": ((236, 236, 255), (255, 90, 90)),
         "cosmic_koi": ((255, 250, 240), (255, 120, 60))}
 FISH_ICONS = ["fish_" + k for k in FISH]
+ITEM_ICONS = ["villager_bucket"]  # the plugin's own items; their art is always in src/cosmetics (no placeholder is drawn)
 # vanilla equipment assets with humanoid layers that a chestplate can use (26.3 jar; turtle_scute is helmet-only)
 MATERIALS = ["leather", "chainmail", "iron", "gold", "diamond", "netherite", "copper"]
 
@@ -404,7 +405,7 @@ def write(out, src):
             (tex / f"{name}.png.mcmeta").write_text(json.dumps({"animation": {"frametime": frametime}}), encoding="utf-8")
 
     names = []
-    for name in COSMETIC_ICONS + UI_ICONS + FISH_ICONS:
+    for name in COSMETIC_ICONS + UI_ICONS + FISH_ICONS + ITEM_ICONS:
         art = src / "cosmetics" / f"icon_{name}.png"
         if art.exists():  # Claude Design art wins, with its .mcmeta
             Image.open(art).convert("RGBA").save(tex / f"{name}.png")
