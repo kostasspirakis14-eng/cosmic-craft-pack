@@ -11,6 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
+    ("claude-design-villager-bucket.md", "Το εικονίδιο του Villager Bucket",
+     "Ένας κουβάς με έναν villager που ξεπροβάλλει (η μύτη πάνω από το χείλος): ανοιγοκλείνει τα μάτια, κοιτάει δεξιά-αριστερά, "
+     "βουλιάζει και ξαναβγαίνει.", "1 εικονίδιο · animated"),
 ]
 
 
