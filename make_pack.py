@@ -48,6 +48,7 @@ sys.path.insert(0, str(HERE))  # python -I leaves the script's folder out
 import cosmetics  # noqa: E402
 import gui  # noqa: E402
 import pets  # noqa: E402
+import pets_ui  # noqa: E402
 SRC = HERE / "src"
 OUT = HERE / "build"
 RANKS = ["owner", "admin", "mod", "creator", "vip", "member"]
@@ -294,6 +295,7 @@ for lang in ("en_us", "en_gb", "el_gr"):
 n_cosmetics = cosmetics.write(OUT, SRC)  # the Cosmic Wardrobe's hats and pets (cosmetics.py)
 gui.write(OUT, SRC)  # the Wardrobe's painted screen (gui.py)
 pets.write(OUT, SRC, HERE / "pet_meta.json")  # the pets as rigs of box parts: one model per moving part (pets.py)
+pets_ui.write(OUT, SRC, HERE / "pets_ui.json")  # the Pets screen and the trade window: portraits from the models above (pets_ui.py)
 
 # The menu skin from Claude Design (claude-design-menu-book.md): Minecraft's own buttons, book page, list backgrounds,
 # separators and popup, in deep-space glass, while a player is on the server. Same paths as vanilla's, so they replace them.

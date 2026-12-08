@@ -11,6 +11,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
+    ("claude-design-pets-ui.md", "Cosmic Craft: οθόνη Pets και ανταλλαγές",
+     "Τα δύο φόντα (οθόνη Pets, παράθυρο ανταλλαγής), η μπάρα XP, το αστέρι, 5 κορνίζες πορτρέτου και 8 κουμπιά με animation.",
+     "17 εικόνες"),
+    ("../../minecraft-packs/cozy/claude-design-cozy-6a-ground.md", "Cozy pack 6a: έδαφος και πέτρα",
+     "Χώμα, γρασίδι, μονοπάτι, άμμος, χιόνι, πάγος, πέτρα, cobblestone, deepslate, sandstone, οψιδιανός και magma.",
+     "36 εικόνες"),
 ]
 
 
@@ -23,7 +29,7 @@ def prompt_of(name):
 EMPTY = '\n  <p class="intro"><strong>Δεν περιμένει κανένα prompt.</strong> Όλα τα σχέδια είναι μέσα στο pack.</p>'
 cards = []
 for i, (name, title, what, count) in enumerate(QUEUE, 1):
-    key = name.removeprefix("claude-design-").removesuffix(".md")
+    key = Path(name).name.removeprefix("claude-design-").removesuffix(".md")  # the cozy pack lives in its own folder
     cards.append(f"""
   <article class="card" data-key="{key}">
     <header>

@@ -21,7 +21,9 @@ COSMETIC_ICONS = ["angel_wings", "bat_wings", "butterfly_wings", "bubble_trail",
                   "name_gold", "name_rainbow"]
 UI_ICONS = ["tab_hats", "tab_pets", "tab_back", "tab_balloons", "tab_trails", "tab_effects", "tab_shop", "tab_sets",
             "tab_outfits", "btn_prev", "btn_next", "btn_filter", "btn_sort", "btn_coins", "btn_takeoff", "btn_gift", "btn_name",
-            "btn_info", "btn_outfit"]
+            "btn_info", "btn_outfit",
+            # the Pets screen and the trade window (pets_ui.py)
+            "btn_summon", "btn_store", "btn_pat", "btn_evolve", "btn_trade", "btn_ready", "btn_wait", "btn_plus"]
 WINGS = ["angel_wings", "bat_wings", "butterfly_wings"]
 # the rare fish of the plugin's Fishing.java (same ids): body colour, fin colour
 FISH = {"moon_minnow": ((200, 205, 230), (140, 150, 200)), "star_sardine": ((255, 220, 120), (230, 170, 60)),
@@ -298,13 +300,32 @@ def draw(name, t):
     if name == "btn_outfit":
         return sprite(["..PPPP..PPPP..", ".PPPPPPPPPPPP.", "PPPPPPPPPPPPPP", "PPP.PPPPPP.PPP", "....PPPPPP....", "....PPGGPP....",
                        "....PGGGGP....", "....PPGGPP....", "....PPPPPP....", "....PPPPPP...."])
+    if name == "btn_summon":  # a paw: come out
+        return sprite(["..CC..CC..", "..CC..CC..", "CC......CC", "CC.CCCC.CC", "..CCCCCC..", ".CCCCCCCC.", ".CCCCCCCC.", "..CC..CC.."])
+    if name == "btn_store":  # its little house: go and rest
+        return sprite(["....PP....", "...PPPP...", "..PPPPPP..", ".PPPPPPPP.", "PPPPPPPPPP", ".pppppppp.", ".pp.KK.pp.", ".pp.KK.pp.", ".pp.KK.pp."])
+    if name == "btn_pat":
+        return heart(img, 4, 5, (255, 105, 180))
+    if name == "btn_evolve":
+        return sprite(["....GG....", "...GGGG...", "..GG..GG..", ".GG....GG.", "....YY....", "...YYYY...", "..YY..YY..", ".YY....YY."], dy=round(-bob(t)))
+    if name == "btn_trade":
+        return sprite([".......C....", "........CC..", "CCCCCCCCCCC.", "........CC..", ".......C....", "....G.......", "..GG........",
+                       ".GGGGGGGGGGG", "..GG........", "....G......."])
+    if name == "btn_ready":
+        disc(img, 8, 8, 6.5, (96, 196, 84))
+        return put(img, [(4, 8), (5, 9), (6, 10), (7, 9), (8, 8), (9, 7), (10, 6), (11, 5), (5, 8), (6, 9), (7, 8), (8, 7), (9, 6), (10, 5)], WHITE)
+    if name == "btn_wait":
+        disc(img, 8, 8, 6.5, (104, 104, 120))
+        return put(img, [(x + dx, 8 + dy) for x in (4, 7, 10) for dx in (0, 1) for dy in (0, -1)], WHITE)
+    if name == "btn_plus":
+        return sprite(["...CC...", "...CC...", "...CC...", "CCCCCCCC", "CCCCCCCC", "...CC...", "...CC...", "...CC..."])
     raise KeyError(name)
 
 
 FRAMES = {"angel_wings": (4, 5), "bat_wings": (4, 4), "butterfly_wings": (8, 3), "bubble_trail": (12, 3), "paw_trail": (8, 3),
           "heart_trail": (12, 3), "sakura_trail": (12, 3), "music_trail": (8, 4), "rainbow_trail": (6, 3), "cute_ghost": (8, 4),
           "heart_burst": (4, 5), "star_poof": (12, 2), "falling_star": (8, 2), "rainbow_arrival": (6, 4), "confetti_pop": (8, 2),
-          "tab_back": (4, 2), "tab_balloons": (8, 4), "tab_effects": (4, 5), "tab_shop": (16, 2), "btn_coins": (16, 2),
+          "tab_back": (4, 2), "tab_balloons": (8, 4), "tab_effects": (4, 5), "tab_shop": (16, 2), "btn_coins": (16, 2), "btn_evolve": (8, 3),
           **{n: (12, 2) for n in NAMES}}  # frames, frametime
 
 
