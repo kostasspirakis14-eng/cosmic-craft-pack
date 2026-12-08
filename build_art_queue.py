@@ -11,9 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
-    ("../../minecraft-packs/cozy/claude-design-cozy-6c-plants.md", "Cozy pack 6c: φυτά του λιβαδιού",
-     "Γρασίδι, φτέρες, 12 λουλούδια, ψηλά λουλούδια, ηλιοτρόπιο, μανιτάρια και θάμνος με μούρα. Τα περισσότερα με animation.",
-     "35 εικόνες"),
+    ("../../minecraft-packs/cozy/claude-design-cozy-6d-ores.md", "Cozy pack 6d: μεταλλεύματα και μέταλλα",
+     "8 κομμάτια μεταλλεύματος (μπαίνουν πάνω στη δική μας πέτρα), 11 blocks μετάλλων και πετραδιών, 11 εικονίδια (κάρβουνο, ράβδοι, διαμάντι κ.ά.). Λάμψεις με animation.",
+     "30 εικόνες"),
 ]
 
 
