@@ -11,12 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
-    ("claude-design-pets-ui.md", "Cosmic Craft: οθόνη Pets και ανταλλαγές",
-     "Τα δύο φόντα (οθόνη Pets, παράθυρο ανταλλαγής), η μπάρα XP, το αστέρι, 5 κορνίζες πορτρέτου και 8 κουμπιά με animation.",
-     "17 εικόνες"),
-    ("../../minecraft-packs/cozy/claude-design-cozy-6a-ground.md", "Cozy pack 6a: έδαφος και πέτρα",
-     "Χώμα, γρασίδι, μονοπάτι, άμμος, χιόνι, πάγος, πέτρα, cobblestone, deepslate, sandstone, οψιδιανός και magma.",
-     "36 εικόνες"),
+    ("../../minecraft-packs/cozy/claude-design-cozy-6b-trees.md", "Cozy pack 6b: δέντρα",
+     "Κορμοί, ξεφλουδισμένοι κορμοί, φύλλα και φυντάνια για δρυ, έλατο, σημύδα, σκούρα δρυ και κερασιά. Φύλλα και φυντάνια με animation.",
+     "30 εικόνες"),
 ]
 
 
