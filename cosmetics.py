@@ -382,5 +382,54 @@ def write(out, src):
         (out / f"assets/cosmic/models/cosmetic/{name}.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
         (out / f"assets/cosmic/items/cosmetic/{name}.json").write_text(json.dumps(
             {"model": {"type": "minecraft:model", "model": f"cosmic:cosmetic/{name}"}}), encoding="utf-8")
+    n_combos = helmet_combos(out, ["astronaut_helmet", "alien_antennae", "saturn_hat", "crown", *cos_hats.MODELS], models)
     n_icons = cos_icons.write(out, src)  # flat 2D icons (+ locked ones) and the three elytra-style wings
-    return len(models) + n_icons
+    return len(models) + n_combos + n_icons
+
+
+# ---------------- a hat over a real helmet ----------------
+
+HELMETS = {"leather": "leather", "chainmail": "chainmail", "iron": "iron", "gold": "gold", "diamond": "diamond", "netherite": "netherite",
+           "copper": "copper", "turtle": "turtle_scute"}  # the plugin's <material> (from <MATERIAL>_HELMET) -> vanilla humanoid layer
+ON_HELMET = 1.28  # the head (1.6..14.4) grows to just outside a helmet (-0.2..16.2): a hat sits on the helmet as it sat on the head
+# a helmet is the head's box 1 px bigger (10 px = model units 0..16); drawn at ON_HELMET it must be this much smaller
+H_LO, H_HI = round(8 - 8 / ON_HELMET, 3), round(8 + 8 / ON_HELMET, 3)
+# the head's part of a 64x32 armour texture in model uv (16 units = 64 px wide, 32 px tall); the face is north, the wearer's right east
+HEAD_UV = {"north": [2, 4, 4, 8], "east": [0, 4, 2, 8], "west": [4, 4, 6, 8], "south": [6, 4, 8, 8], "up": [4, 4, 2, 0]}
+DYE = {"type": "minecraft:dye", "default": -6265536}  # vanilla leather's undyed colour
+
+
+def helmet_combos(out, hats, models):
+    """cosmic:cosmetic/<hat>__<material>: the hat over a real helmet (the plugin sends it with the wearer's own helmet's
+    name and enchantments). On the head: the helmet's own armour texture on a box plus the hat grown by ON_HELMET; in the
+    inventory slot: the vanilla helmet icon, so the wearer's helmet slot still looks like their helmet."""
+    atlas = {"sources": [{"type": "minecraft:single", "resource": f"minecraft:entity/equipment/humanoid/{t}"}
+                         for t in [*HELMETS.values(), "leather_overlay"]]}
+    (out / "assets/minecraft/atlases").mkdir(parents=True, exist_ok=True)
+    for name in ("items", "blocks"):  # shortcut: both, as which atlas 26.3 item models read was not checked in the jar
+        (out / f"assets/minecraft/atlases/{name}.json").write_text(json.dumps(atlas), encoding="utf-8")
+    head = {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [ON_HELMET] * 3}
+    mdir, idir = out / "assets/cosmic/models/cosmetic", out / "assets/cosmic/items/cosmetic"
+    for material, texture in HELMETS.items():
+        def shell(key, grow=0.0, tint=False):
+            faces = {f: {"uv": uv, "texture": "#" + key, **({"tintindex": 0} if tint else {})} for f, uv in HEAD_UV.items()}
+            return {"from": [H_LO - grow] * 3, "to": [H_HI + grow] * 3, "faces": faces}
+        leather = material == "leather"
+        textures = {"armor": f"minecraft:entity/equipment/humanoid/{texture}", "particle": f"minecraft:entity/equipment/humanoid/{texture}"}
+        elements = [shell("armor", tint=leather)]
+        if leather:
+            textures["overlay"] = "minecraft:entity/equipment/humanoid/leather_overlay"
+            elements.append(shell("overlay", grow=0.01))
+        (mdir / f"helmet_{material}.json").write_text(json.dumps({"textures": textures, "elements": elements, "display": {"head": head}}), encoding="utf-8")
+    for hat in hats:
+        assert models[hat]["display"]["head"] == {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}, hat  # else scale it too
+        (mdir / f"{hat}__on_helmet.json").write_text(json.dumps({"parent": f"cosmic:cosmetic/{hat}", "display": {"head": head}}), encoding="utf-8")
+        for material in HELMETS:
+            tints = {"tints": [DYE]} if material == "leather" else {}
+            icon = {"type": "minecraft:model", "model": f"minecraft:item/{'golden' if material == 'gold' else material}_helmet", **tints}
+            worn = {"type": "minecraft:composite", "models": [{"type": "minecraft:model", "model": f"cosmic:cosmetic/helmet_{material}", **tints},
+                                                              {"type": "minecraft:model", "model": f"cosmic:cosmetic/{hat}__on_helmet"}]}
+            (idir / f"{hat}__{material}.json").write_text(json.dumps({"model": {
+                "type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": "gui", "model": icon}], "fallback": worn}}),
+                encoding="utf-8")
+    return len(hats) * len(HELMETS)
