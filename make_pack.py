@@ -8,6 +8,7 @@ rank tags (LuckPerms prefixes), chat, the tab list, name tags, titles.
   U+E010           the logo, small, for the welcome title
   U+E011..U+E014   the title logo popping in (4 sizes), U+E015..U+E020 the title logo's shine (12 frames)
   U+E100..U+E105   rank badges: owner, admin, mod, creator, vip, member (11 px pills from Claude Design)
+  U+E106..U+E108   playtime rank badges: explorer, veteran, legend (tier_badges.py placeholders)
   U+E110..U+E115   rank icons, same order (7x7)
   U+E120..U+E127   the owner badge with a moving glint (8 frames, for the tab list)
   U+E130           the Cosmic Coin, text-sized (8 px)
@@ -52,6 +53,7 @@ import pets_ui  # noqa: E402
 SRC = HERE / "src"
 OUT = HERE / "build"
 RANKS = ["owner", "admin", "mod", "creator", "vip", "member"]
+TIER_BADGES = ["explorer", "veteran", "legend"]  # U+E106..E108: playtime ranks (Playtime.java), shown like the Member badge
 SHINE_FRAMES = 12
 LOGO_HEIGHT = 56   # on-screen height in GUI pixels
 LOGO_ASCENT = 7    # top of the logo sits at the top of its text line; it hangs ~6 lines down
@@ -131,6 +133,9 @@ for i, rank in enumerate(RANKS):
     shutil.copy(SRC / "icons" / f"{rank}.png", tex / "icons" / f"{rank}.png")
     default.append(glyph(f"badges/{rank}.png", chr(0xE100 + i), 11, BADGE_ASCENT))
     default.append(glyph(f"icons/{rank}.png", chr(0xE110 + i), 7, 7))
+for i, tier in enumerate(TIER_BADGES):  # playtime ranks as badges, like Member (his ask 2026-12-22); tier_badges.py
+    shutil.copy(SRC / "badges" / f"{tier}.png", tex / "badges" / f"{tier}.png")
+    default.append(glyph(f"badges/{tier}.png", chr(0xE106 + i), 11, BADGE_ASCENT))
 for i, frame in enumerate(sorted((SRC / "owner_anim").glob("owner_*.png"))):
     shutil.copy(frame, tex / "owner_anim" / frame.name)
     default.append(glyph(f"owner_anim/{frame.name}", chr(0xE120 + i), 11, BADGE_ASCENT))

@@ -11,6 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 QUEUE = [  # (file, title, what comes back, how many images)
+    ("claude-design-tier-badges.md", "Badges για τα rank με τις ώρες",
+     "Explorer, Veteran και Legend στο ίδιο στυλ με το MEMBER, με γυάλισμα που περνάει από πάνω τους (8 καρέ το καθένα).",
+     "27 εικόνες"),
     ("../../minecraft-packs/cozy/claude-design-cozy-6e-water.md", "Cozy pack 6e: νερό, λάβα και όχθη",
      "Νερό (ήρεμο και τρεχούμενο), λάβα, ζαχαροκάλαμο, κάκτος, κληματσίδες, νούφαρο, φύκια και θαλάσσιο γρασίδι. Σχεδόν όλα με animation.",
      "16 εικόνες"),
